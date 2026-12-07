@@ -1,0 +1,1303 @@
+{
+ "title": "AI Engineering: 28-day build-to-learn plan",
+ "start": "2026-12-07",
+ "end": "2027-01-03",
+ "courses": [
+  {
+   "name": "AI Engineer Core Track",
+   "url": "https://www.udemy.com/course/llm-engineering-master-ai-and-large-language-models/"
+  },
+  {
+   "name": "AI Engineer Agentic Track",
+   "url": "https://www.udemy.com/course/the-complete-agentic-ai-engineering-course/"
+  }
+ ],
+ "weeks": [
+  {
+   "n": 1,
+   "title": "Financial RAG engine",
+   "project": "Project 1",
+   "goal": "Cited Q&A over 10-K filings, a 50-question eval set and a latency baseline"
+  },
+  {
+   "n": 2,
+   "title": "Multi-agent research platform",
+   "project": "Project 1",
+   "goal": "Project 1 live at a public link, with a single- vs multi-agent eval"
+  },
+  {
+   "n": 3,
+   "title": "MCP support agent",
+   "project": "Project 2",
+   "goal": "Three MCP servers and a FastAPI agent, scored on 50 tickets and tested against prompt injection"
+  },
+  {
+   "n": 4,
+   "title": "Data agent and capstone",
+   "project": "Project 2",
+   "goal": "Text-to-SQL and MongoDB agent shipped; both courses finished"
+  }
+ ],
+ "days": [
+  {
+   "n": 1,
+   "date": "2026-12-07",
+   "week": 1,
+   "title": "How LLMs work, and setup",
+   "refs": "[Claude API docs](https://platform.claude.com/docs), [Groq docs](https://console.groq.com/docs)",
+   "catchup": false,
+   "tasks": [
+    {
+     "id": "d1-course",
+     "kind": "Course",
+     "text": "Core Track Week 1, days 1 and 2: setup, first API calls, website summarizer, the Chat Completions API"
+    },
+    {
+     "id": "d1-b1",
+     "kind": "Build",
+     "text": "Install Python 3.12, uv, git, VS Code and Docker Desktop; create the ai-eng-month GitHub repo"
+    },
+    {
+     "id": "d1-b2",
+     "kind": "Build",
+     "text": "Get API keys for Claude, Groq and Tavily, plus a Langfuse account; set up .env and .gitignore"
+    },
+    {
+     "id": "d1-b3",
+     "kind": "Build",
+     "text": "First Claude call with a system prompt; print the token usage"
+    },
+    {
+     "id": "d1-b4",
+     "kind": "Build",
+     "text": "Terminal chat loop that streams replies and re-sends the history each turn"
+    },
+    {
+     "id": "d1-b5",
+     "kind": "Build",
+     "text": "Same loop on Groq, model name in one config setting; commit and write the learning log"
+    },
+    {
+     "id": "d1-side",
+     "kind": "Interview",
+     "text": "Explain temperature, top-k and top-p using [How to generate text](https://huggingface.co/blog/how-to-generate)"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "date": "2026-12-08",
+   "week": 1,
+   "title": "Structured output, tracing, vectors",
+   "refs": "[Pydantic](https://docs.pydantic.dev), [Langfuse docs](https://langfuse.com/docs), [tenacity](https://tenacity.readthedocs.io)",
+   "catchup": false,
+   "tasks": [
+    {
+     "id": "d2-course",
+     "kind": "Course",
+     "text": "Core Track Week 1, days 3 to 5 and the week 1 exercise: comparing models, tokenizing, brochure generator with JSON output"
+    },
+    {
+     "id": "d2-b1",
+     "kind": "Build",
+     "text": "shared/llm.py: one call_llm() for both providers, with retries using tenacity"
+    },
+    {
+     "id": "d2-b2",
+     "kind": "Build",
+     "text": "Pydantic schema plus JSON output; ask again once if parsing fails"
+    },
+    {
+     "id": "d2-b3",
+     "kind": "Build",
+     "text": "Langfuse tracing on every call; open one trace and read it"
+    },
+    {
+     "id": "d2-b4",
+     "kind": "Build",
+     "text": "Log tokens, latency and cost for every call"
+    },
+    {
+     "id": "d2-b5",
+     "kind": "Build",
+     "text": "5 pytest tests for the client; commit"
+    },
+    {
+     "id": "d2-side",
+     "kind": "Interview",
+     "text": "Explain BPE tokenization in 3 lines"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "date": "2026-12-09",
+   "week": 1,
+   "title": "Embeddings and vector search by hand",
+   "refs": "[Sentence Transformers](https://sbert.net), [Qdrant quickstart](https://qdrant.tech/documentation/quickstart/), [SEC EDGAR](https://www.sec.gov/edgar/search/)",
+   "catchup": false,
+   "tasks": [
+    {
+     "id": "d3-course",
+     "kind": "Course",
+     "text": "Core Track Week 2, days 1 to 3: frontier model APIs, Gradio interfaces, a chatbot"
+    },
+    {
+     "id": "d3-b1",
+     "kind": "Build",
+     "text": "Download one 10-K from SEC EDGAR; extract the text; split it into about 200 chunks"
+    },
+    {
+     "id": "d3-b2",
+     "kind": "Build",
+     "text": "Embed the chunks with MiniLM and save them as a numpy array"
+    },
+    {
+     "id": "d3-b3",
+     "kind": "Build",
+     "text": "search.py: cosine-similarity top 5 in numpy; try 5 questions"
+    },
+    {
+     "id": "d3-b4",
+     "kind": "Build",
+     "text": "Run Qdrant in Docker; create a collection; upsert the vectors with payloads"
+    },
+    {
+     "id": "d3-b5",
+     "kind": "Build",
+     "text": "Same 5 questions through Qdrant; compare with numpy; commit"
+    },
+    {
+     "id": "d3-side",
+     "kind": "Interview",
+     "text": "Explain what an embedding is in 2 minutes, using [The Illustrated Word2vec](https://jalammar.github.io/illustrated-word2vec/)"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "date": "2026-12-10",
+   "week": 1,
+   "title": "Chunking and ingestion with LlamaIndex",
+   "refs": "[LlamaIndex high-level concepts](https://developers.llamaindex.ai/python/framework/getting_started/concepts/), [Chunking strategies](https://www.pinecone.io/learn/chunking-strategies/), [Faker](https://faker.readthedocs.io)",
+   "catchup": false,
+   "tasks": [
+    {
+     "id": "d4-course",
+     "kind": "Course",
+     "text": "Core Track Week 2, days 4 and 5 and the exercise: tool calling (airline assistant), multimodal apps"
+    },
+    {
+     "id": "d4-b1",
+     "kind": "Build",
+     "text": "Download the latest 10-K for 5 companies"
+    },
+    {
+     "id": "d4-b2",
+     "kind": "Build",
+     "text": "LlamaIndex loader and sentence splitter; add ticker, year and section metadata"
+    },
+    {
+     "id": "d4-b3",
+     "kind": "Build",
+     "text": "Load the chunks into Qdrant through LlamaIndex's Qdrant vector store"
+    },
+    {
+     "id": "d4-b4",
+     "kind": "Build",
+     "text": "Generate 5,000 synthetic transactions with Faker; save as CSV"
+    },
+    {
+     "id": "d4-b5",
+     "kind": "Build",
+     "text": "Make ingestion re-runnable without duplicates (stable IDs); commit"
+    },
+    {
+     "id": "d4-side",
+     "kind": "Interview",
+     "text": "Explain tool calling in 2 minutes"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "date": "2026-12-11",
+   "week": 1,
+   "title": "Answers with citations",
+   "refs": "[Claude citations](https://platform.claude.com/docs/en/build-with-claude/citations), [Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval)",
+   "catchup": false,
+   "tasks": [
+    {
+     "id": "d5-course",
+     "kind": "Course",
+     "text": "Core Track Week 5, days 1 to 3: RAG, the knowledge-worker assistant, Chroma with all-MiniLM-L6-v2"
+    },
+    {
+     "id": "d5-b1",
+     "kind": "Build",
+     "text": "Retriever feeds a prompt with numbered sources"
+    },
+    {
+     "id": "d5-b2",
+     "kind": "Build",
+     "text": "Answers cite [1], [2] with file and section"
+    },
+    {
+     "id": "d5-b3",
+     "kind": "Build",
+     "text": "Refuse when the answer is not in the documents; test 5 unanswerable questions"
+    },
+    {
+     "id": "d5-b4",
+     "kind": "Build",
+     "text": "Pull ticker and year out of the question and filter by them"
+    },
+    {
+     "id": "d5-b5",
+     "kind": "Build",
+     "text": "Simple command-line app; commit; learning log"
+    },
+    {
+     "id": "d5-side",
+     "kind": "Interview",
+     "text": "Write an answer to \"design a RAG system end to end\""
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "date": "2026-12-12",
+   "week": 1,
+   "title": "Hybrid search and reranking",
+   "refs": "[Qdrant hybrid queries](https://qdrant.tech/documentation/search/hybrid-queries/), [rank_bm25](https://github.com/dorianbrown/rank_bm25), [Sentence Transformers](https://sbert.net)",
+   "catchup": false,
+   "tasks": [
+    {
+     "id": "d6-course",
+     "kind": "Course",
+     "text": "Core Track Week 5, days 4 and 5: RAG evaluation (Recall@K) and the advanced RAG upgrade"
+    },
+    {
+     "id": "d6-b1",
+     "kind": "Build",
+     "text": "Add BM25 (sparse) search"
+    },
+    {
+     "id": "d6-b2",
+     "kind": "Build",
+     "text": "Fuse dense and sparse results with reciprocal rank fusion"
+    },
+    {
+     "id": "d6-b3",
+     "kind": "Build",
+     "text": "Rerank the top 20 with a cross-encoder"
+    },
+    {
+     "id": "d6-b4",
+     "kind": "Build",
+     "text": "Compare naive, hybrid and reranked top 5 on 10 questions by hand"
+    },
+    {
+     "id": "d6-b5",
+     "kind": "Build",
+     "text": "Commit with a short comparison note"
+    },
+    {
+     "id": "d6-side",
+     "kind": "Interview",
+     "text": "Dense vs sparse search, and bi- vs cross-encoder, 2 minutes each"
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "date": "2026-12-13",
+   "week": 1,
+   "title": "Evals, latency, first release",
+   "refs": "[Your AI product needs evals](https://hamel.dev/blog/posts/evals/), [Ragas metrics](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/)",
+   "catchup": false,
+   "tasks": [
+    {
+     "id": "d7-course",
+     "kind": "Course",
+     "text": "Core Track Week 3, days 1 to 3: Colab, Hugging Face pipelines, tokenizers"
+    },
+    {
+     "id": "d7-b1",
+     "kind": "Build",
+     "text": "Write the 50-question golden set: question, answer, source"
+    },
+    {
+     "id": "d7-b2",
+     "kind": "Build",
+     "text": "Ragas script over 4 configurations"
+    },
+    {
+     "id": "d7-b3",
+     "kind": "Build",
+     "text": "Latency harness: 3 runs, report p50 and p95"
+    },
+    {
+     "id": "d7-b4",
+     "kind": "Build",
+     "text": "Add exact-match and semantic caching; re-run"
+    },
+    {
+     "id": "d7-b5",
+     "kind": "Build",
+     "text": "Eval table in the README; tag v0.1"
+    },
+    {
+     "id": "d7-side",
+     "kind": "Job search",
+     "text": "Update your LinkedIn headline and GitHub profile README"
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "date": "2026-12-14",
+   "week": 2,
+   "title": "Tool calling and ReAct by hand",
+   "refs": "[Claude tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview), [ReAct paper](https://arxiv.org/abs/2210.03629)",
+   "catchup": false,
+   "tasks": [
+    {
+     "id": "d8-course",
+     "kind": "Course",
+     "text": "Core Track Week 3, days 4 and 5; then Agentic Track setup and Week 1, labs 1 and 2"
+    },
+    {
+     "id": "d8-b1",
+     "kind": "Build",
+     "text": "Define 3 tools with JSON schemas: RAG search, calculator, today's date"
+    },
+    {
+     "id": "d8-b2",
+     "kind": "Build",
+     "text": "Run one tool call end to end, from tool_use to tool_result"
+    },
+    {
+     "id": "d8-b3",
+     "kind": "Build",
+     "text": "Hand-written ReAct loop in about 50 lines, with a maximum-steps limit"
+    },
+    {
+     "id": "d8-b4",
+     "kind": "Build",
+     "text": "Handle several tool calls in one turn"
+    },
+    {
+     "id": "d8-b5",
+     "kind": "Build",
+     "text": "Trace the loop in Langfuse; commit"
+    },
+    {
+     "id": "d8-side",
+     "kind": "Job search",
+     "text": "Start resume v1 with the [Tech Interview Handbook resume guide](https://www.techinterviewhandbook.org/resume/)"
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "date": "2026-12-15",
+   "week": 2,
+   "title": "LangChain and LangGraph basics",
+   "refs": "[Building effective agents](https://www.anthropic.com/engineering/building-effective-agents), [LangGraph docs](https://docs.langchain.com)",
+   "catchup": false,
+   "tasks": [
+    {
+     "id": "d9-course",
+     "kind": "Course",
+     "text": "Agentic Track Week 1, labs 3 and 4 and the extra lab: the digital twin project, a visible agent loop"
+    },
+    {
+     "id": "d9-b1",
+     "kind": "Build",
+     "text": "Rebuild your agent with create_agent"
+    },
+    {
+     "id": "d9-b2",
+     "kind": "Build",
+     "text": "Rebuild it again as a LangGraph StateGraph"
+    },
+    {
+     "id": "d9-b3",
+     "kind": "Build",
+     "text": "Add a conditional edge for the tool loop"
+    },
+    {
+     "id": "d9-b4",
+     "kind": "Build",
+     "text": "Write a note comparing the 3 versions: raw, LangChain, LangGraph"
+    },
+    {
+     "id": "d9-b5",
+     "kind": "Build",
+     "text": "Commit"
+    },
+    {
+     "id": "d9-side",
+     "kind": "Job search",
+     "text": "Finish resume v1; list 40 target companies"
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "date": "2026-12-16",
+   "week": 2,
+   "title": "Specialist agents and tools",
+   "refs": "[Writing effective tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents), [Tavily docs](https://docs.tavily.com)",
+   "catchup": false,
+   "tasks": [
+    {
+     "id": "d10-course",
+     "kind": "Course",
+     "text": "Agentic Track Week 2, labs 1 and 2: OpenAI Agents SDK, the agent loop, orchestration"
+    },
+    {
+     "id": "d10-b1",
+     "kind": "Build",
+     "text": "Wrap the Week 1 engine as the finance tool"
+    },
+    {
+     "id": "d10-b2",
+     "kind": "Build",
+     "text": "Web research agent using Tavily"
+    },
+    {
+     "id": "d10-b3",
+     "kind": "Build",
+     "text": "Analyst agent with a pandas calculation tool over the transactions CSV"
+    },
+    {
+     "id": "d10-b4",
+     "kind": "Build",
+     "text": "Timeouts and readable error messages for every tool"
+    },
+    {
+     "id": "d10-b5",
+     "kind": "Build",
+     "text": "Test each agent alone on 5 questions; commit"
+    },
+    {
+     "id": "d10-side",
+     "kind": "Job search",
+     "text": "LinkedIn post about your Week 1 engine and its eval table"
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "date": "2026-12-17",
+   "week": 2,
+   "title": "Supervisor and orchestration",
+   "refs": "[How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)",
+   "catchup": false,
+   "tasks": [
+    {
+     "id": "d11-course",
+     "kind": "Course",
+     "text": "Agentic Track Week 2, labs 3 and 4: compatible endpoints, tracing, the deep research agent"
+    },
+    {
+     "id": "d11-b1",
+     "kind": "Build",
+     "text": "Supervisor node that routes each question"
+    },
+    {
+     "id": "d11-b2",
+     "kind": "Build",
+     "text": "Turn each agent into a subgraph"
+    },
+    {
+     "id": "d11-b3",
+     "kind": "Build",
+     "text": "Use Send to run agents in parallel"
+    },
+    {
+     "id": "d11-b4",
+     "kind": "Build",
+     "text": "Synthesizer that merges answers with citations"
+    },
+    {
+     "id": "d11-b5",
+     "kind": "Build",
+     "text": "Run 5 questions end to end; commit"
+    },
+    {
+     "id": "d11-side",
+     "kind": "Job search",
+     "text": "Apply to your first 5 roles"
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "date": "2026-12-18",
+   "week": 2,
+   "title": "Checkpoints, human approval, memory",
+   "refs": "[LangGraph persistence](https://docs.langchain.com/oss/python/langgraph/persistence), [LangGraph interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts)",
+   "catchup": false,
+   "tasks": [
+    {
+     "id": "d12-course",
+     "kind": "Course",
+     "text": "Agentic Track Week 4, labs 1 to 3: abstraction levels, LangGraph state and reducers, create_agent"
+    },
+    {
+     "id": "d12-b1",
+     "kind": "Build",
+     "text": "SQLite checkpointer; resume a run by its thread ID"
+    },
+    {
+     "id": "d12-b2",
+     "kind": "Build",
+     "text": "Interrupt before the final report so a human approves or edits it"
+    },
+    {
+     "id": "d12-b3",
+     "kind": "Build",
+     "text": "Stream agent steps to the terminal"
+    },
+    {
+     "id": "d12-b4",
+     "kind": "Build",
+     "text": "Recursion limit and loop guard"
+    },
+    {
+     "id": "d12-b5",
+     "kind": "Build",
+     "text": "Commit"
+    },
+    {
+     "id": "d12-side",
+     "kind": "Interview",
+     "text": "\"Explain the ReAct loop\" and \"single vs multi-agent\""
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "date": "2026-12-19",
+   "week": 2,
+   "title": "Agent evals",
+   "refs": "[LLM-as-a-judge guide](https://hamel.dev/blog/posts/llm-judge/), [AI evals FAQ](https://hamel.dev/blog/posts/evals-faq/)",
+   "catchup": false,
+   "tasks": [
+    {
+     "id": "d13-course",
+     "kind": "Course",
+     "text": "Agentic Track Week 4, labs 4 and 5: Deep Agents and the Sidekick project"
+    },
+    {
+     "id": "d13-b1",
+     "kind": "Build",
+     "text": "Write 40 research questions and a pass/fail rubric"
+    },
+    {
+     "id": "d13-b2",
+     "kind": "Build",
+     "text": "Judge prompt; label 15 answers yourself and check the judge agrees"
+    },
+    {
+     "id": "d13-b3",
+     "kind": "Build",
+     "text": "Run the single-agent baseline on all 40"
+    },
+    {
+     "id": "d13-b4",
+     "kind": "Build",
+     "text": "Run the multi-agent system; record routing accuracy, cost and latency"
+    },
+    {
+     "id": "d13-b5",
+     "kind": "Build",
+     "text": "Eval report table"
+    },
+    {
+     "id": "d13-side",
+     "kind": "Job search",
+     "text": "5 more applications"
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "date": "2026-12-20",
+   "week": 2,
+   "title": "Ship Project 1",
+   "refs": "[FastAPI tutorial](https://fastapi.tiangolo.com/tutorial/), [Streaming responses](https://fastapi.tiangolo.com/advanced/custom-response/), [Streamlit chat app](https://docs.streamlit.io/develop/tutorials/chat-and-llm-apps/build-conversational-apps), [Hugging Face Spaces](https://huggingface.co/docs/hub/spaces)",
+   "catchup": false,
+   "tasks": [
+    {
+     "id": "d14-course",
+     "kind": "Course",
+     "text": "Agentic Track Week 3, CrewAI; skim at 1.5 times speed"
+    },
+    {
+     "id": "d14-b1",
+     "kind": "Build",
+     "text": "FastAPI /ask endpoint that streams"
+    },
+    {
+     "id": "d14-b2",
+     "kind": "Build",
+     "text": "Streamlit UI on top of it"
+    },
+    {
+     "id": "d14-b3",
+     "kind": "Build",
+     "text": "Deploy to Hugging Face Spaces"
+    },
+    {
+     "id": "d14-b4",
+     "kind": "Build",
+     "text": "README: architecture diagram, eval table, demo link"
+    },
+    {
+     "id": "d14-b5",
+     "kind": "Build",
+     "text": "Record the demo video; tag v1.0"
+    },
+    {
+     "id": "d14-side",
+     "kind": "Job search",
+     "text": "Put your measured numbers on the resume; script a 2-minute demo"
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "date": "2026-12-21",
+   "week": 3,
+   "title": "MCP fundamentals",
+   "refs": "[MCP architecture](https://modelcontextprotocol.io/specification/latest/architecture), [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk), [MCP Inspector](https://github.com/modelcontextprotocol/inspector)",
+   "catchup": false,
+   "tasks": [
+    {
+     "id": "d15-course",
+     "kind": "Course",
+     "text": "Agentic Track Week 6, labs 1 and 2: using MCP from an agent, writing your own MCP server"
+    },
+    {
+     "id": "d15-b1",
+     "kind": "Build",
+     "text": "Hello-world server with the MCP Python SDK: one tool"
+    },
+    {
+     "id": "d15-b2",
+     "kind": "Build",
+     "text": "Add one resource and one prompt"
+    },
+    {
+     "id": "d15-b3",
+     "kind": "Build",
+     "text": "Test it in MCP Inspector"
+    },
+    {
+     "id": "d15-b4",
+     "kind": "Build",
+     "text": "Connect it to Claude Desktop"
+    },
+    {
+     "id": "d15-b5",
+     "kind": "Build",
+     "text": "Run it over Streamable HTTP; commit"
+    },
+    {
+     "id": "d15-side",
+     "kind": "Job search",
+     "text": "5 applications and 2 referral messages"
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "date": "2026-12-22",
+   "week": 3,
+   "title": "PostgreSQL",
+   "refs": "[SQLBolt](https://sqlbolt.com) lessons 1 to 12, [PostgreSQL tutorial](https://www.postgresql.org/docs/current/tutorial.html), [psycopg](https://www.psycopg.org/psycopg3/docs/)",
+   "catchup": false,
+   "tasks": [
+    {
+     "id": "d16-course",
+     "kind": "Course",
+     "text": "Agentic Track Week 6, lab 3: context engineering and long-term memory with MCP"
+    },
+    {
+     "id": "d16-b1",
+     "kind": "Build",
+     "text": "Postgres in Docker; schema for customers, orders, tickets and interactions"
+    },
+    {
+     "id": "d16-b2",
+     "kind": "Build",
+     "text": "Seed it with synthetic data from Faker"
+    },
+    {
+     "id": "d16-b3",
+     "kind": "Build",
+     "text": "Write 20 SQL queries by hand"
+    },
+    {
+     "id": "d16-b4",
+     "kind": "Build",
+     "text": "Connect from Python with psycopg"
+    },
+    {
+     "id": "d16-b5",
+     "kind": "Build",
+     "text": "Commit"
+    },
+    {
+     "id": "d16-side",
+     "kind": "Interview",
+     "text": "BERT vs GPT, encoder vs decoder, using [How do Transformers work?](https://huggingface.co/learn/llm-course/chapter1/4)"
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "date": "2026-12-23",
+   "week": 3,
+   "title": "Customer and ticketing servers",
+   "refs": "[Async IO in Python](https://realpython.com/async-io-python/), [Pydantic](https://docs.pydantic.dev)",
+   "catchup": false,
+   "tasks": [
+    {
+     "id": "d17-course",
+     "kind": "Course",
+     "text": "Agentic Track Week 6, labs 4 and 5: autonomous traders, observability"
+    },
+    {
+     "id": "d17-b1",
+     "kind": "Build",
+     "text": "Customer-lookup server, read only"
+    },
+    {
+     "id": "d17-b2",
+     "kind": "Build",
+     "text": "Ticketing server: create, update, escalate"
+    },
+    {
+     "id": "d17-b3",
+     "kind": "Build",
+     "text": "Validate inputs; return errors the model can act on"
+    },
+    {
+     "id": "d17-b4",
+     "kind": "Build",
+     "text": "Test both servers in MCP Inspector"
+    },
+    {
+     "id": "d17-b5",
+     "kind": "Build",
+     "text": "Commit"
+    },
+    {
+     "id": "d17-side",
+     "kind": "Job search",
+     "text": "5 applications"
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "date": "2026-12-24",
+   "week": 3,
+   "title": "Knowledge-base server",
+   "refs": "[Docker get started](https://docs.docker.com/get-started/), [Docker Compose](https://docs.docker.com/compose/)",
+   "catchup": false,
+   "tasks": [
+    {
+     "id": "d18-course",
+     "kind": "Course",
+     "text": "Agentic Track Week 5, days 1 and 2: Google ADK and A2A, Pydantic AI, AWS Strands"
+    },
+    {
+     "id": "d18-b1",
+     "kind": "Build",
+     "text": "Pick a public product help centre; save 30 to 50 articles"
+    },
+    {
+     "id": "d18-b2",
+     "kind": "Build",
+     "text": "Ingest them into Qdrant, reusing your Week 1 code"
+    },
+    {
+     "id": "d18-b3",
+     "kind": "Build",
+     "text": "Knowledge-base MCP server with a search tool"
+    },
+    {
+     "id": "d18-b4",
+     "kind": "Build",
+     "text": "Test it in MCP Inspector"
+    },
+    {
+     "id": "d18-b5",
+     "kind": "Build",
+     "text": "Commit"
+    },
+    {
+     "id": "d18-side",
+     "kind": "Interview",
+     "text": "Explain how tool calling works, from schema to result"
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "date": "2026-12-25",
+   "week": 3,
+   "title": "Catch-up day",
+   "refs": "",
+   "catchup": true,
+   "tasks": [
+    {
+     "id": "d19-course",
+     "kind": "Course",
+     "text": "Catch up on any lessons you are behind on"
+    },
+    {
+     "id": "d19-b1",
+     "kind": "Build",
+     "text": "Finish any unticked build block"
+    },
+    {
+     "id": "d19-b2",
+     "kind": "Build",
+     "text": "Fix failing tests"
+    },
+    {
+     "id": "d19-b3",
+     "kind": "Build",
+     "text": "Tidy both READMEs"
+    },
+    {
+     "id": "d19-b4",
+     "kind": "Build",
+     "text": "Commit"
+    },
+    {
+     "id": "d19-b5",
+     "kind": "Build",
+     "text": "Rest"
+    },
+    {
+     "id": "d19-side",
+     "kind": "Review",
+     "text": "Write 20 flashcards; explain 5 concepts out loud and record yourself"
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "date": "2026-12-26",
+   "week": 3,
+   "title": "Agent, API and Docker Compose",
+   "refs": "[langchain-mcp-adapters](https://github.com/langchain-ai/langchain-mcp-adapters), [LangGraph interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts)",
+   "catchup": false,
+   "tasks": [
+    {
+     "id": "d20-course",
+     "kind": "Course",
+     "text": "Agentic Track Week 5, days 3 to 5: Microsoft Agent Framework, Agno, Mastra, the agent loop. Agentic Track done"
+    },
+    {
+     "id": "d20-b1",
+     "kind": "Build",
+     "text": "LangGraph agent that loads tools from all 3 servers"
+    },
+    {
+     "id": "d20-b2",
+     "kind": "Build",
+     "text": "Human approval before any ticket write"
+    },
+    {
+     "id": "d20-b3",
+     "kind": "Build",
+     "text": "FastAPI /chat and /tickets endpoints"
+    },
+    {
+     "id": "d20-b4",
+     "kind": "Build",
+     "text": "Dockerfiles and a Compose file for every service"
+    },
+    {
+     "id": "d20-b5",
+     "kind": "Build",
+     "text": "One command starts everything; commit"
+    },
+    {
+     "id": "d20-side",
+     "kind": "Job search",
+     "text": "Follow-ups and 3 applications"
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "date": "2026-12-27",
+   "week": 3,
+   "title": "Evals and security",
+   "refs": "[OWASP Top 10 for LLM applications](https://genai.owasp.org/llm-top-10/), [Prompt injection series](https://simonwillison.net/series/prompt-injection/), [The lethal trifecta](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)",
+   "catchup": false,
+   "tasks": [
+    {
+     "id": "d21-course",
+     "kind": "Course",
+     "text": "Core Track Week 4: the code generator (Python to C++ or Rust) and comparing models on code"
+    },
+    {
+     "id": "d21-b1",
+     "kind": "Build",
+     "text": "50 simulated tickets with expected outcomes"
+    },
+    {
+     "id": "d21-b2",
+     "kind": "Build",
+     "text": "RAG-only baseline bot"
+    },
+    {
+     "id": "d21-b3",
+     "kind": "Build",
+     "text": "Run the eval: resolution rate, correct tools, escalation"
+    },
+    {
+     "id": "d21-b4",
+     "kind": "Build",
+     "text": "Injection tests: plant instructions in a help article and in a ticket"
+    },
+    {
+     "id": "d21-b5",
+     "kind": "Build",
+     "text": "Report in the README; tag v0.3"
+    },
+    {
+     "id": "d21-side",
+     "kind": "Review",
+     "text": "Week review in your learning log"
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "date": "2026-12-28",
+   "week": 4,
+   "title": "Analytical SQL and MongoDB",
+   "refs": "[Window functions](https://www.postgresql.org/docs/current/tutorial-window.html), [CTEs](https://www.postgresql.org/docs/current/queries-with.html), [MongoDB CRUD](https://www.mongodb.com/docs/manual/crud/), [MongoDB aggregation](https://www.mongodb.com/docs/manual/aggregation/)",
+   "catchup": false,
+   "tasks": [
+    {
+     "id": "d22-course",
+     "kind": "Course",
+     "text": "Core Track Week 6, days 1 and 2: the \"Price is Right\" capstone, data curation and pre-processing"
+    },
+    {
+     "id": "d22-b1",
+     "kind": "Build",
+     "text": "15 analytical SQL queries using CTEs and window functions"
+    },
+    {
+     "id": "d22-b2",
+     "kind": "Build",
+     "text": "MongoDB in Docker; load the same data as documents"
+    },
+    {
+     "id": "d22-b3",
+     "kind": "Build",
+     "text": "10 aggregation pipelines"
+    },
+    {
+     "id": "d22-b4",
+     "kind": "Build",
+     "text": "Connect from Python with pymongo"
+    },
+    {
+     "id": "d22-b5",
+     "kind": "Build",
+     "text": "Commit"
+    },
+    {
+     "id": "d22-side",
+     "kind": "Job search",
+     "text": "5 applications"
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "date": "2026-12-29",
+   "week": 4,
+   "title": "Text-to-SQL",
+   "refs": "[Spider](https://yale-lily.github.io/spider), [BIRD](https://bird-bench.github.io)",
+   "catchup": false,
+   "tasks": [
+    {
+     "id": "d23-course",
+     "kind": "Course",
+     "text": "Core Track Week 6, days 3 to 5: baselines, traditional ML, neural networks, fine-tuning a frontier model"
+    },
+    {
+     "id": "d23-b1",
+     "kind": "Build",
+     "text": "Zero-shot text-to-SQL baseline"
+    },
+    {
+     "id": "d23-b2",
+     "kind": "Build",
+     "text": "Schema-aware prompt: table definitions, column descriptions, sample rows"
+    },
+    {
+     "id": "d23-b3",
+     "kind": "Build",
+     "text": "Retrieve similar question-and-SQL pairs as few-shot examples"
+    },
+    {
+     "id": "d23-b4",
+     "kind": "Build",
+     "text": "Write 40 question-and-answer pairs for the eval"
+    },
+    {
+     "id": "d23-b5",
+     "kind": "Build",
+     "text": "Commit"
+    },
+    {
+     "id": "d23-side",
+     "kind": "Interview",
+     "text": "Outline \"design a RAG enterprise chatbot\" with the 7-step framework"
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "date": "2026-12-30",
+   "week": 4,
+   "title": "Safe query execution",
+   "refs": "[sqlglot](https://github.com/tobymao/sqlglot), [PostgreSQL database roles](https://www.postgresql.org/docs/current/user-manag.html)",
+   "catchup": false,
+   "tasks": [
+    {
+     "id": "d24-course",
+     "kind": "Course",
+     "text": "Core Track Week 7, days 1 and 2: QLoRA fine-tuning of an open-source model in Colab"
+    },
+    {
+     "id": "d24-b1",
+     "kind": "Build",
+     "text": "Parse each query with sqlglot; allow SELECT only"
+    },
+    {
+     "id": "d24-b2",
+     "kind": "Build",
+     "text": "Inject LIMIT; use a read-only role; set a timeout"
+    },
+    {
+     "id": "d24-b3",
+     "kind": "Build",
+     "text": "Self-correction loop that feeds database errors back to the model"
+    },
+    {
+     "id": "d24-b4",
+     "kind": "Build",
+     "text": "Tests with malicious queries: DROP, multiple statements"
+    },
+    {
+     "id": "d24-b5",
+     "kind": "Build",
+     "text": "Commit"
+    },
+    {
+     "id": "d24-side",
+     "kind": "Interview",
+     "text": "Outline \"design an AI customer support agent\""
+    }
+   ]
+  },
+  {
+   "n": 25,
+   "date": "2026-12-31",
+   "week": 4,
+   "title": "Text-to-MongoDB and integration",
+   "refs": "[MongoDB aggregation](https://www.mongodb.com/docs/manual/aggregation/)",
+   "catchup": false,
+   "tasks": [
+    {
+     "id": "d25-course",
+     "kind": "Course",
+     "text": "Core Track Week 7, days 3 to 5: training and evaluating the fine-tuned model"
+    },
+    {
+     "id": "d25-b1",
+     "kind": "Build",
+     "text": "Generate aggregation pipelines from questions"
+    },
+    {
+     "id": "d25-b2",
+     "kind": "Build",
+     "text": "Allow only safe stages; add timeouts"
+    },
+    {
+     "id": "d25-b3",
+     "kind": "Build",
+     "text": "Expose both query tools as MCP servers"
+    },
+    {
+     "id": "d25-b4",
+     "kind": "Build",
+     "text": "Plug them into the Week 3 agent"
+    },
+    {
+     "id": "d25-b5",
+     "kind": "Build",
+     "text": "Langfuse trace for every generated query; commit"
+    },
+    {
+     "id": "d25-side",
+     "kind": "Job search",
+     "text": "5 applications"
+    }
+   ]
+  },
+  {
+   "n": 26,
+   "date": "2027-01-01",
+   "week": 4,
+   "title": "Catch-up day",
+   "refs": "",
+   "catchup": true,
+   "tasks": [
+    {
+     "id": "d26-course",
+     "kind": "Course",
+     "text": "Catch up on any lessons you are behind on"
+    },
+    {
+     "id": "d26-b1",
+     "kind": "Build",
+     "text": "Finish any unticked build block"
+    },
+    {
+     "id": "d26-b2",
+     "kind": "Build",
+     "text": "Fix failing tests"
+    },
+    {
+     "id": "d26-b3",
+     "kind": "Build",
+     "text": "Tidy the Project 2 README"
+    },
+    {
+     "id": "d26-b4",
+     "kind": "Build",
+     "text": "Commit"
+    },
+    {
+     "id": "d26-b5",
+     "kind": "Build",
+     "text": "Rest"
+    },
+    {
+     "id": "d26-side",
+     "kind": "Review",
+     "text": "Add 20 flashcards and review all of them; explain 5 concepts out loud"
+    }
+   ]
+  },
+  {
+   "n": 27,
+   "date": "2027-01-02",
+   "week": 4,
+   "title": "Evaluate and ship Project 2",
+   "refs": "[Spider](https://yale-lily.github.io/spider) and [BIRD](https://bird-bench.github.io) evaluation pages",
+   "catchup": false,
+   "tasks": [
+    {
+     "id": "d27-course",
+     "kind": "Course",
+     "text": "Core Track Week 8, days 1 to 3: deploying with Modal, RAG over a large dataset, model ensembles"
+    },
+    {
+     "id": "d27-b1",
+     "kind": "Build",
+     "text": "Run the 40-pair eval: zero-shot vs final system"
+    },
+    {
+     "id": "d27-b2",
+     "kind": "Build",
+     "text": "Timing study: 10 analysis tasks by hand vs with the agent"
+    },
+    {
+     "id": "d27-b3",
+     "kind": "Build",
+     "text": "Deploy Project 2, or record a full local demo if hosting is too costly"
+    },
+    {
+     "id": "d27-b4",
+     "kind": "Build",
+     "text": "README with the architecture diagram and results"
+    },
+    {
+     "id": "d27-b5",
+     "kind": "Build",
+     "text": "Demo video; tag v1.0"
+    },
+    {
+     "id": "d27-side",
+     "kind": "Job search",
+     "text": "Put Project 2's numbers on your resume"
+    }
+   ]
+  },
+  {
+   "n": 28,
+   "date": "2027-01-03",
+   "week": 4,
+   "title": "Interview readiness and Month 2 setup",
+   "refs": "",
+   "catchup": false,
+   "tasks": [
+    {
+     "id": "d28-course",
+     "kind": "Course",
+     "text": "Core Track Week 8, days 4 and 5: the autonomous multi-agent system and final product. Both courses done"
+    },
+    {
+     "id": "d28-b1",
+     "kind": "Build",
+     "text": "Polish your GitHub profile README and pin both projects"
+    },
+    {
+     "id": "d28-b2",
+     "kind": "Build",
+     "text": "Clean both repos: tests pass and setup works from a fresh clone"
+    },
+    {
+     "id": "d28-b3",
+     "kind": "Build",
+     "text": "LinkedIn post about Project 2"
+    },
+    {
+     "id": "d28-b4",
+     "kind": "Build",
+     "text": "Blog post: \"What I learned building an MCP agent\""
+    },
+    {
+     "id": "d28-b5",
+     "kind": "Build",
+     "text": "Draft the Month 2 plan: fine-tuning and a tiny GPT from scratch"
+    },
+    {
+     "id": "d28-side",
+     "kind": "Job search",
+     "text": "Review your pipeline, follow up, plan the next 2 weeks of applications"
+    }
+   ]
+  }
+ ]
+}

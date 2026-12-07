@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Engineering Tracker</title>
+  <meta name="description" content="Live progress on a 28-day AI engineering build-to-learn plan.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><path d='M9 17l5 5 9-11' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <div class="brand">
+        <h1 id="title">AI Engineering Tracker</h1>
+        <p id="subtitle" class="muted"></p>
+      </div>
+      <div class="top-actions">
+        <span id="sync" class="pill" aria-live="polite"></span>
+        <button id="shareBtn" class="btn ghost" type="button">Copy link</button>
+        <button id="editBtn" class="btn" type="button">Edit</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="now card" aria-labelledby="nowLabel">
+      <div class="now-head">
+        <span class="live-dot" aria-hidden="true"></span>
+        <h2 id="nowLabel" class="eyebrow">Working on right now</h2>
+        <span id="nowTime" class="muted small"></span>
+      </div>
+      <p id="nowText" class="now-text"></p>
+      <form id="nowForm" class="now-form" hidden>
+        <input id="nowInput" type="text" maxlength="160" aria-label="What you are working on now" placeholder="What are you working on right now?">
+        <button class="btn" type="submit">Update</button>
+        <button id="nowSuggest" class="btn ghost" type="button">Use next open task</button>
+      </form>
+    </section>
+
+    <section class="stats" id="stats" aria-label="Progress summary"></section>
+
+    <section aria-labelledby="boardLabel">
+      <div class="section-head">
+        <h2 id="boardLabel">Board</h2>
+        <div class="legend muted small">
+          <span><i class="chip done"></i>Done</span>
+          <span><i class="chip today"></i>Today</span>
+          <span><i class="chip behind"></i>Behind</span>
+          <span><i class="chip upcoming"></i>Upcoming</span>
+        </div>
+      </div>
+      <div class="board" id="board"></div>
+    </section>
+
+    <footer class="foot muted small">
+      <span id="courses"></span>
+      <span id="updated"></span>
+    </footer>
+  </main>
+
+  <div id="drawerBackdrop" class="backdrop" hidden></div>
+  <aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+    <div class="drawer-head">
+      <div>
+        <p id="drawerMeta" class="muted small"></p>
+        <h2 id="drawerTitle"></h2>
+      </div>
+      <button id="drawerClose" class="btn ghost icon" type="button" aria-label="Close">✕</button>
+    </div>
+    <div class="progress"><span id="drawerBar"></span></div>
+    <div id="drawerBody"></div>
+  </aside>
+
+  <dialog id="tokenDialog" class="modal">
+    <form method="dialog" id="tokenForm">
+      <h2>Connect GitHub to save</h2>
+      <p class="muted">Your edits are saved to <code>progress.json</code> in this site's repo, so anyone with the link sees them. Paste a fine-grained token with <b>Contents: Read and write</b> on this repo only.</p>
+      <ol class="small muted">
+        <li>GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token</li>
+        <li>Repository access: <b>Only select repositories</b> → this repo</li>
+        <li>Permissions → Contents → <b>Read and write</b></li>
+      </ol>
+      <label class="field">Token
+        <input id="tokenInput" type="password" autocomplete="off" placeholder="github_pat_…">
+      </label>
+      <label class="field">Repository (owner/name)
+        <input id="repoInput" type="text" placeholder="your-username/ai-engineering-tracker">
+      </label>
+      <p class="small muted">The token stays in this browser only. It is never written to the repo.</p>
+      <div class="modal-actions">
+        <button class="btn ghost" value="cancel" type="submit" formnovalidate>Cancel</button>
+        <button id="localOnly" class="btn ghost" type="button">Edit on this device only</button>
+        <button class="btn" value="ok" type="submit">Connect and edit</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
